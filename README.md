@@ -5,8 +5,9 @@ trajectories into replay-verified, action-labelled, task-validated,
 trainer-loadable dataset artifacts with reproducible provenance and curation
 evidence.
 
-> Portfolio position: robotics data pipeline, evaluator/curation system,
-> dataset artifact engineering, and buyer-facing trust records.
+> Portfolio position: data trust layer and held-out evaluation (personal project, 2026.05).
+> Learning-Proven Evidence Package: pre/post-curation comparison on an Isaac held-out evaluator,
+> with documented claim boundaries.
 
 It is not a VLA, World Foundation Model, RL framework, robot policy benchmark,
 or HMD product. RDF is data infrastructure: it records raw trajectory evidence,
@@ -22,9 +23,12 @@ contract, replayability, rejected reasons, exportability, trainer loader
 compatibility, and limitations need to be recorded separately.
 
 Robot Data Forge treats this as a verifiable data contract problem, not only a
-collection app problem. MVP-1 does not claim policy uplift. It proves that a
-trajectory can move through evaluator and curation gates into HDF5 dataset
-artifacts, dataset cards, and reproducible trust records.
+collection app problem. MVP-1 proves that a trajectory can move through
+evaluator and curation gates into HDF5 dataset artifacts, dataset cards, and
+reproducible trust records. MVP-2 compares curated and uncurated training
+material on an Isaac held-out evaluator (50 rollouts per policy, seeds
+40000-40049): baseline 5/50=0.10, candidate 40/50=0.80, uplift 0.70. See
+[the MVP-2 evidence package](docs/proof/mvp2_learning_proven_evidence_package/README.md).
 
 ## MVP-1 Status
 
@@ -52,7 +56,9 @@ What MVP-1 does **not** claim:
 - RDF is a VLA/WFM system
 - current artifacts are customer-grade policy-uplift proof
 
-Policy uplift and downstream learning performance are MVP-2 work.
+Downstream learning comparison is MVP-2 work, recorded in the
+[MVP-2 evidence package](docs/proof/mvp2_learning_proven_evidence_package/README.md)
+and limited to the Isaac held-out evaluator domain.
 
 ## Method
 
@@ -110,9 +116,9 @@ AI was used as a review partner for comparing design options and documentation
 structure. It was especially useful for challenging evaluator/curation criteria,
 README proof framing, and the boundary between MVP-1 and MVP-2 claims.
 
-AI-suggested policy-uplift wording was rejected. The repository currently proves
-**dataset artifact readiness**; learning uplift requires a separate held-out
-evaluation.
+AI-suggested policy-uplift wording was rejected for MVP-1. The learning
+comparison was run separately as an Isaac held-out evaluation in MVP-2, and its
+claims stay inside that evaluator domain.
 
 ## Stack
 
@@ -198,7 +204,7 @@ uv run python scripts/run_mvp2_learning_sanity.py --pretty
 | Trainer smoke | loader compatibility is checked before claiming learning readiness |
 | Dataset card | artifact context and limitations are documented for review |
 | Trust record | provenance, schema version, audit trail, commands, and limitations are reproducible |
-| Scope discipline | policy uplift is moved to MVP-2 instead of claimed in MVP-1 |
+| Scope discipline | MVP-1 claims dataset readiness only; the MVP-2 held-out comparison is documented separately with its non-claims |
 
 ## Reports
 
@@ -237,11 +243,10 @@ already prepared manually.
 ## Known Limits
 
 - MVP-1 proves dataset readiness, not policy performance improvement.
+- The MVP-2 comparison holds only in the Isaac held-out evaluator domain. It does not claim real robot success, HMD/OpenXR readiness, or a deployable policy.
 - HMD/OpenXR physical Gate 0 did not pass consistently enough to resume Gate A
   collection.
 - Raw trajectory logs, SQLite databases, HDF5 files, and local live artifacts
   are intentionally excluded from git.
 - Public demo data should only be added after sanitization and license/privacy
   review.
-- MVP-2 should add transition-rich data, trainer/policy capacity, and curated
-  vs uncurated held-out A/B evidence.
